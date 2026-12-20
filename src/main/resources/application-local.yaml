@@ -1,0 +1,9 @@
+app:
+  s3:
+    path-style-access-enabled: true
+    endpoint: http://localhost:4566
+    access-key: test
+    secret-key: test
+  scheduler:
+    initial-delay: ${S3_SYNC_INITIAL_DELAY:0s}
+    fixed-delay: ${S3_SYNC_FIXED_DELAY:30s}
