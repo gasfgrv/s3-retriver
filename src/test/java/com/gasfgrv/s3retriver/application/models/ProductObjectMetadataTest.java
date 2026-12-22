@@ -1,14 +1,14 @@
 package com.gasfgrv.s3retriver.application.models;
 
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatNullPointerException;
+
+import java.time.Instant;
+
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.NullSource;
 import org.junit.jupiter.params.provider.ValueSource;
-
-import java.time.Instant;
-
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatNullPointerException;
 
 class ProductObjectMetadataTest {
 
@@ -31,7 +31,7 @@ class ProductObjectMetadataTest {
     }
 
     @ParameterizedTest
-    @ValueSource(strings = {"", "etag", "another-etag"})
+    @ValueSource(strings = { "", "etag", "another-etag" })
     void acceptsNonNullETags(String eTag) {
         var result = new ProductObjectMetadata(eTag, Instant.EPOCH);
 

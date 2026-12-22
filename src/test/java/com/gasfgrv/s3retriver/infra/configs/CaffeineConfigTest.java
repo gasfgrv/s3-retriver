@@ -1,15 +1,16 @@
 package com.gasfgrv.s3retriver.infra.configs;
 
-import com.gasfgrv.s3retriver.application.models.ProductCacheEntry;
-import com.gasfgrv.s3retriver.domain.models.Product;
-import com.github.benmanes.caffeine.cache.Cache;
-import org.junit.jupiter.api.Test;
-import org.springframework.boot.test.context.runner.ApplicationContextRunner;
+import static org.assertj.core.api.Assertions.assertThat;
 
 import java.math.BigDecimal;
 import java.time.Instant;
 
-import static org.assertj.core.api.Assertions.assertThat;
+import org.junit.jupiter.api.Test;
+import org.springframework.boot.test.context.runner.ApplicationContextRunner;
+
+import com.gasfgrv.s3retriver.application.models.ProductCacheEntry;
+import com.gasfgrv.s3retriver.domain.models.Product;
+import com.github.benmanes.caffeine.cache.Cache;
 
 class CaffeineConfigTest {
 

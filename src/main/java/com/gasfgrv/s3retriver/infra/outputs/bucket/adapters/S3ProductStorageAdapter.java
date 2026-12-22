@@ -1,18 +1,20 @@
 package com.gasfgrv.s3retriver.infra.outputs.bucket.adapters;
 
+import java.util.Objects;
+
+import org.springframework.stereotype.Component;
+
 import com.gasfgrv.s3retriver.application.models.ProductObjectMetadata;
 import com.gasfgrv.s3retriver.application.ports.out.ProductStoragePort;
 import com.gasfgrv.s3retriver.domain.models.Product;
 import com.gasfgrv.s3retriver.infra.outputs.bucket.dtos.ProductS3Dto;
 import com.gasfgrv.s3retriver.infra.outputs.bucket.mappers.ProductS3Mapper;
 import com.gasfgrv.s3retriver.infra.properties.AppProperties;
+
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.stereotype.Component;
 import software.amazon.awssdk.services.s3.S3Client;
 import tools.jackson.databind.ObjectMapper;
-
-import java.util.Objects;
 
 @Slf4j
 @Component
@@ -38,8 +40,8 @@ public class S3ProductStorageAdapter implements ProductStoragePort {
     @Override
     public Product getProduct(String expectedETag) {
         log.info("Getting product with eTag {}", expectedETag);
-        var content = s3Client.getObjectAsBytes(builder -> builder
-                        .bucket(properties.s3().bucket())
+        var content = s3Client.getObjectAsBytes(
+                builder -> builder.bucket(properties.s3().bucket())
                         .key(properties.s3().key())
                         .ifMatch(expectedETag))
                 .asByteArray();

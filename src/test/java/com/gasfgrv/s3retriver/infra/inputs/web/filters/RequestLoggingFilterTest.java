@@ -1,15 +1,19 @@
 package com.gasfgrv.s3retriver.infra.inputs.web.filters;
 
+import static org.assertj.core.api.Assertions.assertThatException;
+import static org.mockito.Mockito.doReturn;
+import static org.mockito.Mockito.doThrow;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.verify;
+
+import java.io.IOException;
+
+import org.junit.jupiter.api.Test;
+
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import org.junit.jupiter.api.Test;
-
-import java.io.IOException;
-
-import static org.assertj.core.api.Assertions.assertThatException;
-import static org.mockito.Mockito.*;
 
 class RequestLoggingFilterTest {
 

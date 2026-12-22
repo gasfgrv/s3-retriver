@@ -1,5 +1,7 @@
 package com.gasfgrv.s3retriver.application.usecases;
 
+import java.util.concurrent.locks.ReentrantLock;
+
 import com.gasfgrv.s3retriver.application.models.ProductCacheEntry;
 import com.gasfgrv.s3retriver.application.models.ProductObjectMetadata;
 import com.gasfgrv.s3retriver.application.ports.in.GetProductUseCase;
@@ -7,9 +9,8 @@ import com.gasfgrv.s3retriver.application.ports.in.SyncProductUseCase;
 import com.gasfgrv.s3retriver.application.ports.out.ProductCachePort;
 import com.gasfgrv.s3retriver.application.ports.out.ProductStoragePort;
 import com.gasfgrv.s3retriver.domain.models.Product;
-import lombok.RequiredArgsConstructor;
 
-import java.util.concurrent.locks.ReentrantLock;
+import lombok.RequiredArgsConstructor;
 
 @RequiredArgsConstructor
 public class ProductUseCase implements GetProductUseCase, SyncProductUseCase {

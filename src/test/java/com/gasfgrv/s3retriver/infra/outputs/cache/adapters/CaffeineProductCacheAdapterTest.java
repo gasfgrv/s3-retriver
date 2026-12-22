@@ -1,18 +1,20 @@
 package com.gasfgrv.s3retriver.infra.outputs.cache.adapters;
 
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
+
+import java.math.BigDecimal;
+import java.time.Instant;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
 import com.gasfgrv.s3retriver.application.models.ProductCacheEntry;
 import com.gasfgrv.s3retriver.domain.models.Product;
 import com.github.benmanes.caffeine.cache.Cache;
 import com.github.benmanes.caffeine.cache.Caffeine;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
-
-import java.math.BigDecimal;
-import java.time.Instant;
-import java.util.Optional;
-
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.mockito.Mockito.*;
 
 class CaffeineProductCacheAdapterTest {
 
@@ -20,6 +22,7 @@ class CaffeineProductCacheAdapterTest {
     private CaffeineProductCacheAdapter adapter;
 
     @BeforeEach
+    @SuppressWarnings("unchecked")
     void setUp() {
         cache = mock(Cache.class);
         adapter = new CaffeineProductCacheAdapter(cache);

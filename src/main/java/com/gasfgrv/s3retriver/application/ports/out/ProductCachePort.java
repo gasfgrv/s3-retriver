@@ -1,8 +1,8 @@
 package com.gasfgrv.s3retriver.application.ports.out;
 
-import com.gasfgrv.s3retriver.application.models.ProductCacheEntry;
-
 import java.util.Optional;
+
+import com.gasfgrv.s3retriver.application.models.ProductCacheEntry;
 
 public interface ProductCachePort {
 

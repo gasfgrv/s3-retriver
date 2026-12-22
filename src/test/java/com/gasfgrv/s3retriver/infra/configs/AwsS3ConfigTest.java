@@ -1,14 +1,16 @@
 package com.gasfgrv.s3retriver.infra.configs;
 
-import com.gasfgrv.s3retriver.infra.properties.AppProperties;
+import static org.assertj.core.api.Assertions.assertThat;
+
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.boot.test.context.runner.ApplicationContextRunner;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Import;
-import software.amazon.awssdk.services.s3.S3Client;
 
-import static org.assertj.core.api.Assertions.assertThat;
+import com.gasfgrv.s3retriver.infra.properties.AppProperties;
+
+import software.amazon.awssdk.services.s3.S3Client;
 
 class AwsS3ConfigTest {
 

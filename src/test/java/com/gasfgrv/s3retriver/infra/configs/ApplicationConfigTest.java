@@ -1,15 +1,16 @@
 package com.gasfgrv.s3retriver.infra.configs;
 
-import com.gasfgrv.s3retriver.application.ports.out.ProductCachePort;
-import com.gasfgrv.s3retriver.application.ports.out.ProductStoragePort;
-import com.gasfgrv.s3retriver.application.usecases.ProductUseCase;
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.Mockito.mock;
+
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.runner.ApplicationContextRunner;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.mockito.Mockito.mock;
+import com.gasfgrv.s3retriver.application.ports.out.ProductCachePort;
+import com.gasfgrv.s3retriver.application.ports.out.ProductStoragePort;
+import com.gasfgrv.s3retriver.application.usecases.ProductUseCase;
 
 class ApplicationConfigTest {
 

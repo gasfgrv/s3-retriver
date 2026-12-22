@@ -1,13 +1,15 @@
 package com.gasfgrv.s3retriver.infra.outputs.cache.adapters;
 
+import java.util.Optional;
+
+import org.springframework.stereotype.Component;
+
 import com.gasfgrv.s3retriver.application.models.ProductCacheEntry;
 import com.gasfgrv.s3retriver.application.ports.out.ProductCachePort;
 import com.github.benmanes.caffeine.cache.Cache;
+
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.stereotype.Component;
-
-import java.util.Optional;
 
 @Slf4j
 @Component

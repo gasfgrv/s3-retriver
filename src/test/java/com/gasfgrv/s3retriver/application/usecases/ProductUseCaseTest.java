@@ -1,22 +1,29 @@
 package com.gasfgrv.s3retriver.application.usecases;
 
-import com.gasfgrv.s3retriver.application.models.ProductCacheEntry;
-import com.gasfgrv.s3retriver.application.models.ProductObjectMetadata;
-import com.gasfgrv.s3retriver.application.ports.out.ProductCachePort;
-import com.gasfgrv.s3retriver.application.ports.out.ProductStoragePort;
-import com.gasfgrv.s3retriver.domain.models.Product;
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoInteractions;
+import static org.mockito.Mockito.when;
+
+import java.math.BigDecimal;
+import java.time.Instant;
+import java.util.Optional;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 import org.mockito.ArgumentCaptor;
 
-import java.math.BigDecimal;
-import java.time.Instant;
-import java.util.Optional;
-
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.mockito.Mockito.*;
+import com.gasfgrv.s3retriver.application.models.ProductCacheEntry;
+import com.gasfgrv.s3retriver.application.models.ProductObjectMetadata;
+import com.gasfgrv.s3retriver.application.ports.out.ProductCachePort;
+import com.gasfgrv.s3retriver.application.ports.out.ProductStoragePort;
+import com.gasfgrv.s3retriver.domain.models.Product;
 
 class ProductUseCaseTest {
 
@@ -55,7 +62,8 @@ class ProductUseCaseTest {
         assertThat(result).isSameAs(loadedProduct);
         var captor = ArgumentCaptor.forClass(ProductCacheEntry.class);
         verify(cachePort).save(captor.capture());
-        assertThat(captor.getValue()).isEqualTo(new ProductCacheEntry(loadedProduct, "etag-2", metadata.lastModified()));
+        assertThat(captor.getValue())
+                .isEqualTo(new ProductCacheEntry(loadedProduct, "etag-2", metadata.lastModified()));
     }
 
     @Test
@@ -81,11 +89,12 @@ class ProductUseCaseTest {
 
         var captor = ArgumentCaptor.forClass(ProductCacheEntry.class);
         verify(cachePort).save(captor.capture());
-        assertThat(captor.getValue()).isEqualTo(new ProductCacheEntry(loadedProduct, "new-etag", metadata.lastModified()));
+        assertThat(captor.getValue())
+                .isEqualTo(new ProductCacheEntry(loadedProduct, "new-etag", metadata.lastModified()));
     }
 
     @ParameterizedTest
-    @ValueSource(strings = {"etag-a", "etag-b", "etag-c"})
+    @ValueSource(strings = { "etag-a", "etag-b", "etag-c" })
     void usesMetadataETagToFetchProduct(String eTag) {
         when(cachePort.find()).thenReturn(Optional.empty());
         when(storagePort.getMetadata()).thenReturn(metadata(eTag));
