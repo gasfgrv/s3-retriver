@@ -37,4 +37,5 @@ class ProductObjectMetadataTest {
 
         assertThat(result.eTag()).isEqualTo(eTag);
     }
+
 }

@@ -49,4 +49,5 @@ class ProductCacheEntryTest {
                 .isThrownBy(() -> new ProductCacheEntry(product, "etag", modified))
                 .withMessage("lastModified cannot be null");
     }
+
 }
