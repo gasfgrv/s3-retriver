@@ -28,6 +28,10 @@ provider "aws" {
   }
 }
 
+locals {
+  file_path = "${path.root}/../src/main/resources/resource"
+}
+
 resource "aws_s3_bucket" "my_bucket" {
   bucket        = "my-bucket"
   force_destroy = true
@@ -36,6 +40,6 @@ resource "aws_s3_bucket" "my_bucket" {
 resource "aws_s3_object" "my_object" {
   bucket = aws_s3_bucket.my_bucket.id
   key    = "resource"
-  source = "${path.root}/../src/main/resources/resource"
-  etag  = filemd5("${path.root}/../src/main/resources/resource")
+  source = local.file_path
+  etag   = filemd5(local.file_path)
 }
