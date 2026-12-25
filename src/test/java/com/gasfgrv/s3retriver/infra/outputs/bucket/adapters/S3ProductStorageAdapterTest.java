@@ -3,8 +3,10 @@ package com.gasfgrv.s3retriver.infra.outputs.bucket.adapters;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatNullPointerException;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.spy;
 import static org.mockito.Mockito.verify;
 
 import java.math.BigDecimal;
@@ -38,7 +40,7 @@ class S3ProductStorageAdapterTest {
     @BeforeEach
     void setUp() {
         s3Client = mock(S3Client.class);
-        objectMapper = mock(ObjectMapper.class);
+        objectMapper = spy(ObjectMapper.class);
         adapter = new S3ProductStorageAdapter(s3Client, objectMapper, properties());
     }
 
@@ -50,7 +52,7 @@ class S3ProductStorageAdapterTest {
                 .eTag("etag-1")
                 .lastModified(modified)
                 .build();
-        doReturn(headObject).when(s3Client).getObject(any(GetObjectRequest.class));
+        doReturn(headObject).when(s3Client).headObject(any(Consumer.class));
 
         var result = adapter.getMetadata();
 
@@ -64,9 +66,10 @@ class S3ProductStorageAdapterTest {
     }
 
     @Test
+    @SuppressWarnings("unchecked")
     void getMetadataFailsWhenETagIsMissing() {
         var headObject = HeadObjectResponse.builder().lastModified(Instant.EPOCH).build();
-        doReturn(headObject).when(s3Client).getObject(any(GetObjectRequest.class));
+        doReturn(headObject).when(s3Client).headObject(any(Consumer.class));
 
         assertThatNullPointerException()
                 .isThrownBy(adapter::getMetadata)
@@ -77,10 +80,10 @@ class S3ProductStorageAdapterTest {
     @SuppressWarnings("unchecked")
     void getProductRequestsExpectedETagAndMapsDto() throws Exception {
         var dto = new ProductS3Dto("id", "name", "description", new BigDecimal("12.50"), true);
-        var json = "{}".getBytes(StandardCharsets.UTF_8);
+        var json = objectMapper.writeValueAsBytes(dto);
         doReturn(ResponseBytes.fromByteArray(GetObjectResponse.builder().build(), json))
-                .when(s3Client).getObject(any(GetObjectRequest.class));
-        doReturn(dto).when(s3Client).getObject(any(GetObjectRequest.class));
+                .when(s3Client).getObjectAsBytes(any(Consumer.class));
+        doReturn(dto).when(objectMapper).readValue(anyString(), any(Class.class));
 
         var result = adapter.getProduct("etag-expected");
 
