@@ -1,0 +1,7 @@
+{
+    "id": "12345",
+    "name": "Notebook",
+    "description": "Notebook para desenvolvimento",
+    "price": 5999.99,
+    "active": true
+}
